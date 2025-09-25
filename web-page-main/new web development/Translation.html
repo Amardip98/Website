@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Content Paraphraser</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: #333;
+        }
+        header {
+            background: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        nav {
+            background: #ecf0f1;
+            padding: 1rem;
+        }
+        nav a {
+            margin: 0 1rem;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #3498db;
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .section {
+            margin-bottom: 2rem;
+        }
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .paraphrase-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .paraphrase-form label {
+            font-weight: bold;
+        }
+        .paraphrase-form textarea {
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 150px;
+        }
+        .paraphrase-form button {
+            background: #3498db;
+            color: #fff;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .paraphrase-form button:hover {
+            background: #2c3e50;
+        }
+        .output {
+            background: #f9f9f9;
+            padding: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            min-height: 150px;
+            font-size: 1rem;
+        }
+        footer {
+            background: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>AI Content Paraphraser</h1>
+        <p>Reword AI-Generated Content with Ease</p>
+    </header>
+    <nav>
+        <a href="front.html">Home</a>
+        <a href="Features.html">Features</a>
+        <a href="About-US.html">About Us</a>
+        <a href="Contact.html">Contact</a>
+        <a href="Translation.html">Translation</a>
+    </nav>
+    <div class="container">
+        <div class="section">
+            <h2>Paraphrase Your AI Content</h2>
+            <p>Enter your AI-generated text below, and our tool will rephrase it to provide a fresh, unique version while keeping the original meaning intact.</p>
+            <div class="paraphrase-form">
+                <label for="input-text">Input AI-Generated Text</label>
+                <textarea id="input-text" placeholder="Paste your AI-generated content here..." required></textarea>
+                <button onclick="paraphraseText()">Paraphrase Now</button>
+            </div>
+        </div>
+        <div class="section">
+            <h2>Paraphrased Output</h2>
+            <div id="output" class="output">Your paraphrased text will appear here...</div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2025 Writing Assistance. All rights reserved.</p>
+    </footer>
+    <script>
+        const synonymMap = {
+            'provide': ['offer', 'deliver', 'supply'],
+            'help': ['assist', 'support', 'aid'],
+            'communicate': ['convey', 'express', 'share'],
+            'effectively': ['efficiently', 'successfully', 'clearly'],
+            'compelling': ['engaging', 'captivating', 'persuasive'],
+            'polished': ['refined', 'professional', 'sleek'],
+            'creative': ['imaginative', 'innovative', 'original'],
+            'elevate': ['enhance', 'improve', 'boost'],
+            'content': ['material', 'text', 'information'],
+            'services': ['solutions', 'offerings', 'support'],
+            'team': ['group', 'staff', 'experts'],
+            'ideas': ['concepts', 'thoughts', 'visions'],
+            'transform': ['convert', 'reshape', 'revolutionize'],
+            'powerful': ['impactful', 'strong', 'effective'],
+            'succeed': ['thrive', 'excel', 'achieve'],
+            'high-quality': ['top-notch', 'premium', 'excellent'],
+            'timely': ['prompt', 'on-time', 'swift'],
+            'collaborative': ['cooperative', 'joint', 'team-based'],
+            'affordable': ['cost-effective', 'budget-friendly', 'economical'],
+            'ready': ['prepared', 'set', 'eager']
+        };
+
+        function paraphraseText() {
+            const inputText = document.getElementById('input-text').value.trim();
+            const outputElement = document.getElementById('output');
+
+            if (!inputText) {
+                outputElement.textContent = 'Please enter some text to paraphrase.';
+                return;
+            }
+
+            // Split input into sentences
+            let sentences = inputText.match(/[^.!?]+[.!?]+/g) || [inputText];
+            let paraphrasedText = '';
+
+            sentences.forEach(sentence => {
+                let words = sentence.trim().split(/\s+/);
+                let paraphrasedWords = words.map(word => {
+                    // Preserve punctuation
+                    const punctuation = word.match(/[.,!?;]$/);
+                    const cleanWord = word.replace(/[.,!?;]$/, '').toLowerCase();
+                    // Replace word with a random synonym if available
+                    if (synonymMap[cleanWord]) {
+                        const synonyms = synonymMap[cleanWord];
+                        const randomSynonym = synonyms[Math.floor(Math.random() * synonyms.length)];
+                        // Maintain original capitalization
+                        return word[0] === word[0].toUpperCase() ? 
+                            randomSynonym.charAt(0).toUpperCase() + randomSynonym.slice(1) + (punctuation || '') : 
+                            randomSynonym + (punctuation || '');
+                    }
+                    return word;
+                });
+
+                // Randomly restructure sentence for variety
+                let paraphrasedSentence = paraphrasedWords.join(' ');
+                if (Math.random() > 0.5) {
+                    // Example restructuring: add introductory phrase
+                    const intros = ['In essence, ', 'Essentially, ', 'To put it differently, '];
+                    paraphrasedSentence = intros[Math.floor(Math.random() * intros.length)] + 
+                        paraphrasedSentence.charAt(0).toLowerCase() + paraphrasedSentence.slice(1);
+                }
+
+                paraphrasedText += paraphrasedSentence + ' ';
+            });
+
+            outputElement.textContent = paraphrasedText.trim() || 'No changes made. Try different text!';
+        }
+    </script>
+</body>
+</html>
